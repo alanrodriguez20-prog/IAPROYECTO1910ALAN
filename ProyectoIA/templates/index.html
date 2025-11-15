@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema IA Mantenimiento Vehicular</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/estilo.css') }}" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+
+    <div class="row g-4">
+      <!-- Formulario Principal -->
+      <div class="col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">📋 Datos del Vehículo</h5>
+          </div>
+          <div class="card-body">
+            <form id="formularioVehiculo">
+              <div class="mb-3">
+                <label class="form-label">Marca</label>
+                <select class="form-select" id="marca" required>
+                  <option value="">Seleccionar marca...</option>
+                  {% for marca in marcas %}
+                  <option>{{ marca }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Modelo</label>
+                <select class="form-select" id="modelo" required disabled>
+                  <option value="">Primero selecciona una marca...</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="form-label">Año</label>
+                  <input type="number" class="form-control" id="año" min="2015" max="2025" required placeholder="2024"/>
+                </div>
+                <div class="col-6 mb-3">
+                  <label class="form-label">Motor</label>
+                  <select class="form-select" id="motor" required disabled>
+                    <option value="">Primero selecciona modelo...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="form-label">KM Actual</label>
+                  <input type="number" class="form-control" id="km_actual" required placeholder="50000"/>
+                </div>
+                <div class="col-6 mb-3">
+                  <label class="form-label">KM Último Cambio Aceite</label>
+                  <input type="number" class="form-control" id="km_aceite" required placeholder="42000"/>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                <span>🤖</span> Consultar Sistema Inteligente
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Diagnóstico por Texto -->
+        <div class="card shadow-sm mt-4">
+          <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">🔍 Diagnóstico por Texto (PLN)</h5>
+          </div>
+          <div class="card-body">
+            <textarea
+              class="form-control"
+              id="texto_diagnostico"
+              rows="3"
+              placeholder="Describe el problema: Ej. 'hace ruido metálico al frenar' o 'el motor pierde potencia'"></textarea>
+            <button class="btn btn-danger mt-3 w-100" onclick="diagnosticar()">
+              <span>🔬</span> Analizar con PLN
+            </button>
+            <small class="text-muted d-block mt-2">
+              El sistema usará Procesamiento de Lenguaje Natural para identificar el síntoma
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Resultados -->
+      <div class="col-lg-6">
+        <div id="panelResultados" class="card shadow-sm" style="display:none;">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0">✅ Resultados del Análisis</h5>
+          </div>
+          <div class="card-body" id="contenidoResultados"></div>
+        </div>
+
+        <!-- Información del sistema -->
+        <div class="card shadow-sm mt-4">
+          <div class="card-body text-center">
+            <h6 class="text-muted">Técnicas de IA Implementadas</h6>
+            <div class="d-flex justify-content-around mt-3">
+              <div>
+                <div class="badge bg-primary mb-2">Sistema Experto</div>
+                <small class="d-block text-muted">Reglas</small>
+              </div>
+              <div>
+                <div class="badge bg-warning mb-2">Lógica Difusa</div>
+                <small class="d-block text-muted">Riesgo</small>
+              </div>
+              <div>
+                <div class="badge bg-info mb-2">PLN</div>
+                <small class="d-block text-muted">Texto</small>
+              </div>
+              <div>
+                <div class="badge bg-secondary mb-2">Aprendizaje</div>
+                <small class="d-block text-muted">Historial</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/aplicacion.js') }}"></script>
+</body>
+</html>
